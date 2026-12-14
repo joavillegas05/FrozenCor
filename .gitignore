@@ -1,0 +1,13 @@
+# Datos privados: nunca subir
+.env
+.env.*
+herramientas/
+listas-de-precios/
+*.pdf
+*.xlsx
+*.csv
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

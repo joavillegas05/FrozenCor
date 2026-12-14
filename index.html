@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrozenCor · Congelados precocidos en Córdoba</title>
+  <meta name="description" content="Pizzas, empanadas, tartas, bastoncitos de pollo y croquetas de muzzarella congelados. Del freezer a la mesa en 15 minutos. Envío gratis dentro de Circunvalación, Córdoba Capital. Venta por mayor a almacenes, súper y locales de comida.">
+  <meta name="theme-color" content="#0b2a5b">
+
+  <!-- Vista previa al compartir el link por WhatsApp / redes -->
+  <meta property="og:title" content="FrozenCor · Del freezer a la mesa en 15 minutos">
+  <meta property="og:description" content="Congelados precocidos en Córdoba Capital, para tu casa y para tu negocio. Envío gratis dentro de Circunvalación.">
+  <!-- Cuando tengas el dominio, reemplazá https://www.frozencor.com.ar por tu dirección real
+       (WhatsApp necesita la dirección completa para mostrar la foto). -->
+  <meta property="og:url" content="https://www.frozencor.com.ar/">
+  <meta property="og:image" content="https://www.frozencor.com.ar/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="img/logo-icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="intro-activa">
+
+  <!-- ============ INTRO: productos cayendo ============ -->
+  <div id="intro" aria-hidden="true">
+    <div id="intro-lluvia"></div>
+    <div id="intro-logo">
+      <img src="img/logo-icono.svg" alt="" width="96" height="96">
+      <div class="intro-marca">Frozen<span>Cor</span></div>
+      <div class="intro-sub">Del freezer a la mesa en 15 minutos</div>
+    </div>
+    <button id="intro-saltar" type="button">Saltar intro ›</button>
+  </div>
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header id="top" class="header">
+    <div class="contenedor header-in">
+      <a href="#inicio" class="logo" aria-label="FrozenCor, inicio">
+        <img src="img/logo-icono.svg" alt="" width="40" height="40">
+        <span class="logo-txt">Frozen<span>Cor</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#productos">Productos</a>
+        <a href="#comercios" class="nav-comercios">Para comercios</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#envios">Envíos</a>
+        <a href="#preguntas">Preguntas</a>
+        <button class="btn btn-calido btn-chico js-lista" type="button">Pedir lista de precios</button>
+      </nav>
+      <button class="carrito-btn" id="abrir-carrito" type="button" aria-label="Ver mi pedido">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H20a1 1 0 0 1 1 1.2l-1.5 7A2 2 0 0 1 17.6 16H8.1a2 2 0 0 1-2-1.6L4.1 3H2V1h3.7l.5 3Z"/></svg>
+        <span class="carrito-cant" id="carrito-cant">0</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PORTADA + CARRUSEL 3D ============ -->
+    <section id="inicio" class="hero">
+      <div class="copos" aria-hidden="true"></div>
+      <div class="contenedor hero-txt">
+        <p class="chip-hielo">❄ Congelados precocidos · Córdoba Capital</p>
+        <h1>Del freezer a la mesa<br><em>en 15 minutos.</em></h1>
+        <p class="hero-bajada">Pizzas a la parrilla, empanadas caseras, tartas, bastoncitos y croquetas. Sin descongelar: al horno y listo.</p>
+      </div>
+
+      <div class="escena" id="escena" aria-label="Carrusel de productos destacados. Arrastrá para girar.">
+        <div class="anillo" id="anillo"></div>
+        <div class="piso" aria-hidden="true"></div>
+      </div>
+
+      <div class="contenedor hero-controles">
+        <button class="flecha" id="car-ant" type="button" aria-label="Producto anterior">‹</button>
+        <div class="car-actual">
+          <span class="car-cat" id="car-cat">Pizzas</span>
+          <strong id="car-nombre">Muzzarella</strong>
+          <button type="button" class="link-claro" id="car-ver">Ver detalle</button>
+        </div>
+        <button class="flecha" id="car-sig" type="button" aria-label="Producto siguiente">›</button>
+      </div>
+      <p class="hero-ayuda">Deslizá o arrastrá para girar</p>
+
+      <div class="contenedor hero-cta">
+        <a href="#productos" class="btn btn-claro">Ver todos los productos</a>
+        <button class="btn btn-calido js-lista" type="button">Pedir lista de precios</button>
+      </div>
+      <div class="contenedor">
+        <a href="#comercios" class="hero-comercios">
+          <span class="hc-ico" aria-hidden="true">🏪</span>
+          <span>¿Tenés almacén, súper, rotisería o restó? <strong>Vendé FrozenCor en tu negocio ›</strong></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS ============ -->
+    <section class="beneficios">
+      <div class="contenedor beneficios-grid">
+        <div class="beneficio revelar"><span class="b-ico">⏱</span><div><strong>Listo en 15 minutos</strong><p>Directo del freezer al horno, sin descongelar.</p></div></div>
+        <div class="beneficio revelar"><span class="b-ico">🚚</span><div><strong>Envío gratis</strong><p>A todo Córdoba dentro de Circunvalación.</p></div></div>
+        <div class="beneficio revelar"><span class="b-ico">📅</span><div><strong>Pedí cuando quieras</strong><p>Lo que pedís hasta el domingo te llega el viernes siguiente.</p></div></div>
+        <div class="beneficio revelar"><span class="b-ico">🌾</span><div><strong>Opciones integrales</strong><p>Masa integral con semillas en pizzas, empanadas y tartas.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section id="productos" class="seccion catalogo">
+      <div class="contenedor">
+        <div class="titulo-seccion revelar">
+          <p class="antetitulo">Nuestros productos</p>
+          <h2>Elegí qué querés tener en el freezer</h2>
+          <p>Armá tu pedido acá y mandalo por WhatsApp. Los precios te los pasamos actualizados con la lista.</p>
+        </div>
+
+        <div class="filtros revelar">
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="filtros-extra">
+            <label class="buscar">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+              <input type="search" id="buscar" placeholder="Buscar sabor..." autocomplete="off">
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="solo-integral">
+              <span class="toggle-pista"></span>
+              Solo integrales
+            </label>
+          </div>
+        </div>
+
+        <div id="catalogo"></div>
+
+        <div class="banda-precios revelar">
+          <div>
+            <h3>¿Querés saber los precios?</h3>
+            <p>Actualizamos la lista todos los meses. Pedila y te la mandamos al toque por WhatsApp.</p>
+          </div>
+          <button class="btn btn-calido btn-grande js-lista" type="button">Solicitar lista de precios</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO COMPRAR ============ -->
+    <section id="como-comprar" class="seccion comprar">
+      <div class="contenedor">
+        <div class="titulo-seccion revelar">
+          <p class="antetitulo">Cómo comprar</p>
+          <h2>Pedís hasta el domingo, comés el viernes</h2>
+          <p>Elaboramos por tanda para que todo llegue fresco y bien congelado.</p>
+        </div>
+
+        <ol class="pasos">
+          <li class="paso revelar"><span class="paso-n">1</span><h3>Armá tu pedido</h3><p>Sumá productos desde el catálogo o pedí la lista de precios.</p></li>
+          <li class="paso revelar"><span class="paso-n">2</span><h3>Mandalo cualquier día</h3><p>Por WhatsApp, con tu dirección. Te confirmamos el total.</p></li>
+          <li class="paso revelar"><span class="paso-n">3</span><h3>Recibilo el viernes</h3><p>Los pedidos cierran el domingo y el viernes siguiente te los llevamos a tu casa.</p></li>
+        </ol>
+
+        <div class="calendario revelar" id="calendario">
+          <!-- lo completa app.js con la fecha de hoy -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENVÍOS ============ -->
+    <section id="envios" class="seccion envios">
+      <div class="contenedor envios-grid">
+        <div class="revelar">
+          <p class="antetitulo">Envíos en Córdoba</p>
+          <h2>Gratis dentro de Circunvalación</h2>
+          <p>Afuera de Circunvalación cobramos una tasa según la distancia. Tocá tu zona para ver cuánto sale.</p>
+          <div class="zonas-lista" id="zonas-lista" role="radiogroup" aria-label="Zonas de envío"></div>
+          <div class="zona-detalle" id="zona-detalle" aria-live="polite"></div>
+        </div>
+        <div class="mapa revelar">
+          <p class="mapa-nota">Zonas aproximadas. Tocá una zona o una localidad.</p>
+          <div class="mapa-marco">
+            <div id="mapa-real" aria-label="Mapa de Córdoba con las zonas de envío"></div>
+          <svg viewBox="-33 -31 60 61" id="mapa-zonas" role="img" aria-label="Mapa aproximado de Córdoba con el anillo de Circunvalación y las zonas de envío">
+<rect x="-33" y="-31" width="60" height="61" class="m-fondo"/>
+<path d="M-8.1 0.3 L-8.5 0.9 L-7.9 1.7 L-7.0 2.2 L-6.6 2.6 L-6.4 3.9 L-6.1 4.8 L-5.8 5.0 L-4.6 5.2 L-3.8 5.3 L-3.3 5.4 L-2.4 5.5 L-1.7 5.7 L-1.0 5.8 L-0.4 5.8 L-0.3 5.9 L0.8 5.9 L1.4 5.9 L2.0 5.9 L2.7 5.7 L3.1 5.3 L3.8 4.8 L3.9 4.7 L4.6 4.2 L5.1 3.7 L5.7 3.2 L6.1 2.8 L6.8 2.0 L7.2 1.2 L7.2 0.8 L6.7 0.1 L6.1 -0.5 L5.6 -1.2 L5.5 -1.7 L5.5 -2.4 L5.5 -3.2 L5.5 -4.0 L5.4 -4.8 L5.0 -5.5 L4.3 -5.7 L3.5 -5.8 L2.8 -6.0 L1.9 -6.2 L1.3 -6.3 L0.8 -6.4 L-0.1 -6.6 L-0.8 -6.8 L-1.1 -6.8 L-2.2 -6.6 L-2.9 -6.7 L-4.0 -6.8 L-4.7 -6.8 L-5.6 -5.8 L-5.9 -5.7 L-6.3 -4.7 L-6.9 -3.8 L-7.3 -3.3 L-7.7 -2.3 L-8.0 -1.3 L-8.0 -1.0 Z" class="anillo-zona banda" data-zona="zona3" stroke-width="40"/>
+<path d="M-8.1 0.3 L-8.5 0.9 L-7.9 1.7 L-7.0 2.2 L-6.6 2.6 L-6.4 3.9 L-6.1 4.8 L-5.8 5.0 L-4.6 5.2 L-3.8 5.3 L-3.3 5.4 L-2.4 5.5 L-1.7 5.7 L-1.0 5.8 L-0.4 5.8 L-0.3 5.9 L0.8 5.9 L1.4 5.9 L2.0 5.9 L2.7 5.7 L3.1 5.3 L3.8 4.8 L3.9 4.7 L4.6 4.2 L5.1 3.7 L5.7 3.2 L6.1 2.8 L6.8 2.0 L7.2 1.2 L7.2 0.8 L6.7 0.1 L6.1 -0.5 L5.6 -1.2 L5.5 -1.7 L5.5 -2.4 L5.5 -3.2 L5.5 -4.0 L5.4 -4.8 L5.0 -5.5 L4.3 -5.7 L3.5 -5.8 L2.8 -6.0 L1.9 -6.2 L1.3 -6.3 L0.8 -6.4 L-0.1 -6.6 L-0.8 -6.8 L-1.1 -6.8 L-2.2 -6.6 L-2.9 -6.7 L-4.0 -6.8 L-4.7 -6.8 L-5.6 -5.8 L-5.9 -5.7 L-6.3 -4.7 L-6.9 -3.8 L-7.3 -3.3 L-7.7 -2.3 L-8.0 -1.3 L-8.0 -1.0 Z" class="anillo-zona banda" data-zona="zona2" stroke-width="20"/>
+<path d="M-8.1 0.3 L-8.5 0.9 L-7.9 1.7 L-7.0 2.2 L-6.6 2.6 L-6.4 3.9 L-6.1 4.8 L-5.8 5.0 L-4.6 5.2 L-3.8 5.3 L-3.3 5.4 L-2.4 5.5 L-1.7 5.7 L-1.0 5.8 L-0.4 5.8 L-0.3 5.9 L0.8 5.9 L1.4 5.9 L2.0 5.9 L2.7 5.7 L3.1 5.3 L3.8 4.8 L3.9 4.7 L4.6 4.2 L5.1 3.7 L5.7 3.2 L6.1 2.8 L6.8 2.0 L7.2 1.2 L7.2 0.8 L6.7 0.1 L6.1 -0.5 L5.6 -1.2 L5.5 -1.7 L5.5 -2.4 L5.5 -3.2 L5.5 -4.0 L5.4 -4.8 L5.0 -5.5 L4.3 -5.7 L3.5 -5.8 L2.8 -6.0 L1.9 -6.2 L1.3 -6.3 L0.8 -6.4 L-0.1 -6.6 L-0.8 -6.8 L-1.1 -6.8 L-2.2 -6.6 L-2.9 -6.7 L-4.0 -6.8 L-4.7 -6.8 L-5.6 -5.8 L-5.9 -5.7 L-6.3 -4.7 L-6.9 -3.8 L-7.3 -3.3 L-7.7 -2.3 L-8.0 -1.3 L-8.0 -1.0 Z" class="anillo-zona banda" data-zona="zona1" stroke-width="10"/>
+<path d="M-8.1 0.3 L-8.5 0.9 L-7.9 1.7 L-7.0 2.2 L-6.6 2.6 L-6.4 3.9 L-6.1 4.8 L-5.8 5.0 L-4.6 5.2 L-3.8 5.3 L-3.3 5.4 L-2.4 5.5 L-1.7 5.7 L-1.0 5.8 L-0.4 5.8 L-0.3 5.9 L0.8 5.9 L1.4 5.9 L2.0 5.9 L2.7 5.7 L3.1 5.3 L3.8 4.8 L3.9 4.7 L4.6 4.2 L5.1 3.7 L5.7 3.2 L6.1 2.8 L6.8 2.0 L7.2 1.2 L7.2 0.8 L6.7 0.1 L6.1 -0.5 L5.6 -1.2 L5.5 -1.7 L5.5 -2.4 L5.5 -3.2 L5.5 -4.0 L5.4 -4.8 L5.0 -5.5 L4.3 -5.7 L3.5 -5.8 L2.8 -6.0 L1.9 -6.2 L1.3 -6.3 L0.8 -6.4 L-0.1 -6.6 L-0.8 -6.8 L-1.1 -6.8 L-2.2 -6.6 L-2.9 -6.7 L-4.0 -6.8 L-4.7 -6.8 L-5.6 -5.8 L-5.9 -5.7 L-6.3 -4.7 L-6.9 -3.8 L-7.3 -3.3 L-7.7 -2.3 L-8.0 -1.3 L-8.0 -1.0 Z" class="anillo-zona centro" data-zona="dentro"/>
+<path d="M-8.1 0.3 L-8.5 0.9 L-7.9 1.7 L-7.0 2.2 L-6.6 2.6 L-6.4 3.9 L-6.1 4.8 L-5.8 5.0 L-4.6 5.2 L-3.8 5.3 L-3.3 5.4 L-2.4 5.5 L-1.7 5.7 L-1.0 5.8 L-0.4 5.8 L-0.3 5.9 L0.8 5.9 L1.4 5.9 L2.0 5.9 L2.7 5.7 L3.1 5.3 L3.8 4.8 L3.9 4.7 L4.6 4.2 L5.1 3.7 L5.7 3.2 L6.1 2.8 L6.8 2.0 L7.2 1.2 L7.2 0.8 L6.7 0.1 L6.1 -0.5 L5.6 -1.2 L5.5 -1.7 L5.5 -2.4 L5.5 -3.2 L5.5 -4.0 L5.4 -4.8 L5.0 -5.5 L4.3 -5.7 L3.5 -5.8 L2.8 -6.0 L1.9 -6.2 L1.3 -6.3 L0.8 -6.4 L-0.1 -6.6 L-0.8 -6.8 L-1.1 -6.8 L-2.2 -6.6 L-2.9 -6.7 L-4.0 -6.8 L-4.7 -6.8 L-5.6 -5.8 L-5.9 -5.7 L-6.3 -4.7 L-6.9 -3.8 L-7.3 -3.3 L-7.7 -2.3 L-8.0 -1.3 L-8.0 -1.0 Z" class="circunvalacion"/>
+<text x="0" y="1.2" class="m-gratis">GRATIS</text><text x="0" y="3.4" class="m-chico">Circunvalación</text>
+<circle cx="0.2" cy="-1.6" r="0.55" class="m-centro"/><text x="-0.7" y="-1.1" class="m-chico m-der">Centro</text>
+<text x="2.5" y="10.3" class="m-zona">Zona 1</text>
+<text x="2.5" y="15.4" class="m-zona">Zona 2</text>
+<text x="2.5" y="24.0" class="m-zona">Zona 3</text>
+<g class="anillo-zona loc" data-zona="zona1"><circle cx="-7.1" cy="-7.9" r="0.7"/><text x="-6.1" y="-7.3" text-anchor="start">Argüello</text></g>
+<g class="anillo-zona loc" data-zona="zona1"><circle cx="0.8" cy="-11.0" r="0.7"/><text x="1.8" y="-10.4" text-anchor="start">Guiñazú</text></g>
+<g class="anillo-zona loc" data-zona="zona2"><circle cx="-10.7" cy="-13.4" r="0.7"/><text x="-9.7" y="-12.8" text-anchor="start">Villa Allende</text></g>
+<g class="anillo-zona loc" data-zona="zona2"><circle cx="-12.1" cy="-11.0" r="0.7"/><text x="-13.1" y="-10.4" text-anchor="end">Saldán</text></g>
+<g class="anillo-zona loc" data-zona="zona3"><circle cx="-11.2" cy="-16.5" r="0.7"/><text x="-10.2" y="-15.9" text-anchor="start">Mendiolaza</text></g>
+<g class="anillo-zona loc" data-zona="zona3"><circle cx="-12.5" cy="-20.0" r="0.7"/><text x="-11.5" y="-19.4" text-anchor="start">Unquillo</text></g>
+<g class="anillo-zona loc" data-zona="consultar"><circle cx="-12.5" cy="-27.0" r="0.7"/><text x="-11.5" y="-26.4" text-anchor="start">Río Ceballos</text></g>
+<g class="anillo-zona loc" data-zona="zona2"><circle cx="-14.6" cy="-7.3" r="0.7"/><text x="-15.6" y="-6.7" text-anchor="end">La Calera</text></g>
+<g class="anillo-zona loc" data-zona="zona2"><circle cx="-16.1" cy="5.2" r="0.7"/><text x="-17.1" y="5.8" text-anchor="end">Malagueño</text></g>
+<g class="anillo-zona loc" data-zona="zona2"><circle cx="12.4" cy="-3.9" r="0.7"/><text x="13.4" y="-3.3" text-anchor="start">Malvinas Arg.</text></g>
+<g class="anillo-zona loc" data-zona="zona3"><circle cx="1.6" cy="-17.4" r="0.7"/><text x="2.6" y="-16.8" text-anchor="start">Juárez Celman</text></g>
+<g class="anillo-zona loc" data-zona="zona3"><circle cx="16.9" cy="15.3" r="0.7"/><text x="17.9" y="15.9" text-anchor="start">Toledo</text></g>
+<g class="anillo-zona loc" data-zona="zona3"><circle cx="22.8" cy="-8.0" r="0.7"/><text x="21.8" y="-7.4" text-anchor="end">Montecristo</text></g>
+<g class="anillo-zona loc" data-zona="zona3"><circle cx="-15.4" cy="19.6" r="0.7"/><text x="-14.4" y="20.2" text-anchor="start">V. P. Santa Ana</text></g>
+<g class="anillo-zona loc" data-zona="consultar"><circle cx="-29.3" cy="0.4" r="0.7"/><text x="-28.3" y="1.0" text-anchor="start">Carlos Paz</text></g>
+<g class="anillo-zona loc" data-zona="consultar"><circle cx="-23.6" cy="26.9" r="0.7"/><text x="-22.6" y="27.5" text-anchor="start">Alta Gracia</text></g>
+<g class="m-ui"><text x="23.5" y="-26.5" class="m-n">N</text><path d="M23.5 -25.6 L22.6 -23 L23.5 -23.7 L24.4 -23 Z"/></g>
+<g class="m-ui"><line x1="15" y1="27.5" x2="25" y2="27.5"/><line x1="15" y1="26.8" x2="15" y2="28.2"/><line x1="25" y1="26.8" x2="25" y2="28.2"/><text x="20" y="26.3" class="m-chico">10 km</text></g>
+</svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARA COMERCIOS (mayoristas y locales de comida) ============
+         Sin precios a propósito: la lista se pide con el formulario.
+         Los mínimos salen de TIPOS_CLIENTE en js/config.js. -->
+    <section id="comercios" class="seccion comercios">
+      <div class="contenedor">
+        <div class="titulo-seccion revelar">
+          <p class="antetitulo">Para comercios</p>
+          <h2>Sumá FrozenCor a tu negocio</h2>
+          <p>Para almacenes, despensas, minimercados, súper, rotiserías, bares y restós de Córdoba. Productos listos en 15 minutos que tus clientes vuelven a buscar.</p>
+        </div>
+
+        <div class="com-tipos">
+          <article class="com-tipo revelar">
+            <span class="com-ico" aria-hidden="true">🛒</span>
+            <h3>Para revender</h3>
+            <p class="com-quien">Almacenes, despensas, minimercados y súper.</p>
+            <ul>
+              <li>Lista mayorista, con precio especial para tu negocio.</li>
+              <li>Compra mínima: <strong id="com-min-mayorista">10 productos</strong> <span class="opc">(por ejemplo, 10 paquetes de 6 empanadas)</span>.</li>
+              <li><span id="com-cant">Más de 30</span> productos para llenar tu freezer: pizzas, empanadas, tartas, rebozados y opciones integrales.</li>
+            </ul>
+          </article>
+          <article class="com-tipo revelar">
+            <span class="com-ico" aria-hidden="true">🍽️</span>
+            <h3>Para tu cocina</h3>
+            <p class="com-quien">Rotiserías, bares, restós y cafeterías.</p>
+            <ul>
+              <li>Lista para locales de comida.</li>
+              <li>Compra mínima: <strong id="com-min-gastronomico">4 productos</strong>.</li>
+              <li>Sumás pizzas, empanadas y tartas a tu carta sin cocinar desde cero: del freezer al horno en 15 minutos.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="com-ventajas revelar">
+          <div><span aria-hidden="true">📅</span><strong>Reposición todas las semanas</strong><p>Pedís cuando quieras. Lo que pedís hasta el domingo te llega el viernes.</p></div>
+          <div><span aria-hidden="true">🚚</span><strong>Envío gratis a tu local</strong><p>Dentro de Circunvalación. Afuera, con tasa según la zona.</p></div>
+          <div><span aria-hidden="true">❄️</span><strong>Fácil de vender</strong><p>No hay que descongelar: el cliente lo pone al horno y en 15 minutos come.</p></div>
+          <div><span aria-hidden="true">🤝</span><strong>Trato directo</strong><p>Hablás siempre con <span class="js-responsable">Joaquín Villegas</span>, sin intermediarios.</p></div>
+        </div>
+
+        <div class="com-alta">
+          <div class="com-muestra revelar">
+            <span class="com-regalo" aria-hidden="true">🎁</span>
+            <h3>Probalo antes de comprar en cantidad</h3>
+            <p>Si es la primera vez que nos comprás para tu negocio, <strong>con tu primer pedido te llevamos <span id="com-muestra">una muestra sin cargo</span></strong> para que lo pruebes vos y tus clientes.</p>
+            <ol class="com-pasos">
+              <li>Completá el formulario.</li>
+              <li>Te mandamos por WhatsApp la lista de precios de tu negocio.</li>
+              <li>Hacés tu primer pedido y el viernes te lo llevamos, con la muestra.</li>
+            </ol>
+          </div>
+
+          <form class="com-form revelar" id="form-comercio">
+            <h3>Quiero vender FrozenCor</h3>
+            <p class="opc">Te respondemos por WhatsApp con la lista de tu negocio.</p>
+            <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Ej: Carla"></label>
+            <label>Nombre del negocio<input name="negocio" required autocomplete="organization" placeholder="Ej: Despensa Don Luis"></label>
+            <label>¿Qué tipo de negocio es?
+              <select name="rubro" required>
+                <option value="" disabled selected>Elegí una opción</option>
+                <option value="mayorista|Almacén o despensa">Almacén o despensa</option>
+                <option value="mayorista|Minimercado o súper">Minimercado o súper</option>
+                <option value="mayorista|Dietética o tienda de congelados">Dietética o tienda de congelados</option>
+                <option value="gastronomico|Rotisería">Rotisería</option>
+                <option value="gastronomico|Bar, restó o cafetería">Bar, restó o cafetería</option>
+                <option value="mayorista|Otro">Otro</option>
+              </select>
+            </label>
+            <label>Barrio o localidad<input name="barrio" required placeholder="Ej: Alta Córdoba"></label>
+            <label>¿Cuánto calculás vender por semana?
+              <select name="volumen">
+                <option value="No sé todavía">No sé todavía</option>
+                <option value="Hasta 10 productos">Hasta 10 productos</option>
+                <option value="De 10 a 20 productos">De 10 a 20 productos</option>
+                <option value="De 20 a 50 productos">De 20 a 50 productos</option>
+                <option value="Más de 50 productos">Más de 50 productos</option>
+              </select>
+            </label>
+            <label><span>Comentarios <span class="opc">(opcional)</span></span><textarea name="notas" rows="2" placeholder="Ej: tengo un freezer chico, me interesan las pizzas"></textarea></label>
+            <button class="btn btn-whatsapp btn-ancho" type="submit">Enviar por WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREPARACIÓN ============ -->
+    <section class="seccion preparar">
+      <div class="contenedor preparar-grid">
+        <img class="preparar-foto revelar" src="img/fotos/empanadas-mano.jpg" alt="Empanadas recién horneadas" loading="lazy" width="640" height="640">
+        <div class="revelar">
+          <p class="antetitulo">¿Cómo se preparan?</p>
+          <h2>Tres pasos y a comer</h2>
+          <ol class="lista-prep">
+            <li><span>1</span>Precalentá el horno a temperatura media-alta.</li>
+            <li><span>2</span>Colocá el producto directo del freezer, sin descongelar.</li>
+            <li><span>3</span>En unos 15 minutos, listo para servir.</li>
+          </ol>
+          <p class="nota">Los bastoncitos y las croquetas también se pueden freír.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIÉNES SOMOS + OPINIONES ============
+         El texto de "Quiénes somos" está en NEGOCIO.historia (js/config.js).
+         Las opiniones se cargan en OPINIONES (js/config.js). Mientras la
+         lista esté vacía, el bloque de opiniones no aparece. -->
+    <section id="nosotros" class="seccion nosotros">
+      <div class="contenedor nosotros-grid">
+        <div class="revelar">
+          <p class="antetitulo">Quiénes somos</p>
+          <h2>Un emprendimiento cordobés, con trato directo</h2>
+          <p id="nosotros-texto"></p>
+          <p class="firma"><strong class="js-responsable">Joaquín Villegas</strong><br><span class="opc">FrozenCor · Córdoba Capital</span></p>
+        </div>
+        <div class="opiniones revelar" id="opiniones" hidden>
+          <h3>Lo que dicen nuestros clientes</h3>
+          <div id="opiniones-lista"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS ============ -->
+    <section id="preguntas" class="seccion preguntas">
+      <div class="contenedor angosto">
+        <div class="titulo-seccion revelar">
+          <p class="antetitulo">Preguntas frecuentes</p>
+          <h2>Lo que más nos preguntan</h2>
+        </div>
+        <details class="revelar"><summary>¿Por qué no están los precios en la página?</summary><p>Porque los actualizamos todos los meses. Pedí la lista por WhatsApp y te mandamos la vigente.</p></details>
+        <details class="revelar"><summary>¿Qué días puedo pedir y cuándo me llega?</summary><p>Tomamos pedidos todos los días. Lo que pedís hasta el domingo te lo entregamos el viernes siguiente.</p></details>
+        <details class="revelar"><summary>¿Cuánto cuesta el envío?</summary><p>Es gratis dentro de Circunvalación. Afuera depende de la distancia: mirá la sección <a href="#envios">Envíos</a>.</p></details>
+        <details class="revelar"><summary>¿Cuánto duran en el freezer?</summary><p>Mantenelos congelados y no los vuelvas a congelar una vez descongelados. Consultanos por el vencimiento de cada producto.</p></details>
+        <details class="revelar"><summary>¿Hay compra mínima?</summary><p id="faq-minimo">Sí. Para particulares, 2 productos: por ejemplo 2 paquetes de empanadas, 2 pizzas o 2 tartas.</p></details>
+        <details class="revelar"><summary>¿Venden a comercios y por mayor?</summary><p>Sí. Tenemos lista para locales de comida (restós, bares, rotiserías) y lista mayorista para tiendas, almacenes y súper, con entrega todas las semanas. Mirá la sección <a href="#comercios">Para comercios</a> y dejanos tus datos: con tu primer pedido te llevamos una muestra sin cargo.</p></details>
+        <details class="revelar"><summary>¿Hay opciones integrales?</summary><p>Sí: pizzas, empanadas y tartas con masa integral con semillas. Activá "Solo integrales" en el catálogo.</p></details>
+      </div>
+    </section>
+
+    <!-- ============ INSTAGRAM / CONTACTO ============ -->
+    <section class="seccion contacto">
+      <div class="contenedor">
+        <div class="titulo-seccion revelar">
+          <p class="antetitulo">Seguinos</p>
+          <h2 id="ig-titulo">@frozencor.cba</h2>
+          <p>Promos, sabores nuevos y la fecha de cada entrega.</p>
+        </div>
+        <div class="ig-grid revelar" id="ig-grid"></div>
+        <div class="contacto-cta revelar">
+          <a class="btn btn-whatsapp btn-grande js-wa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <a class="btn btn-borde btn-grande js-ig" href="#" target="_blank" rel="noopener">Ver Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-in">
+      <div>
+        <div class="logo logo-pie"><img src="img/logo-icono.svg" alt="" width="36" height="36"><span class="logo-txt">Frozen<span>Cor</span></span></div>
+        <p>Congelados precocidos · Córdoba Capital</p>
+      </div>
+      <div>
+        <p><strong>Pedidos:</strong> <span id="pie-responsable">Joaquín Villegas</span> · <a class="js-wa" href="#" target="_blank" rel="noopener" id="pie-tel">351 208 3319</a></p>
+        <p>Pedidos todos los días · Cierre el domingo · Entrega el viernes</p>
+      </div>
+    </div>
+    <p class="footer-legal contenedor">© <span id="anio">2026</span> FrozenCor. Fotos de producto ilustrativas.</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante js-wa" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4Z"/></svg>
+  </a>
+
+  <!-- ============ PANEL LATERAL: MI PEDIDO ============ -->
+  <div class="velo" id="velo" hidden></div>
+  <aside class="carrito" id="carrito" aria-label="Mi pedido" aria-hidden="true">
+    <div class="carrito-cab">
+      <h2>Mi pedido</h2>
+      <button class="cerrar" id="cerrar-carrito" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="carrito-cuerpo">
+      <ul class="carrito-items" id="carrito-items"></ul>
+      <div class="carrito-vacio" id="carrito-vacio">
+        <p>Todavía no agregaste nada.</p>
+        <a href="#productos" class="btn btn-azul btn-chico" id="ir-catalogo">Ver productos</a>
+      </div>
+
+      <form class="carrito-form" id="carrito-form">
+        <label>¿Para quién es el pedido?<select name="tipo" id="sel-tipo" required></select></label>
+        <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Ej: Laura"></label>
+        <label>Zona de entrega<select name="zona" id="sel-zona" required></select></label>
+        <label>Dirección<input name="direccion" required autocomplete="street-address" placeholder="Calle, número y barrio"></label>
+        <label><span>Comentarios <span class="opc">(opcional)</span></span><textarea name="notas" rows="2" placeholder="Timbre, horario, etc."></textarea></label>
+
+        <div class="resumen" id="resumen"></div>
+        <div class="minimo" id="minimo" aria-live="polite"></div>
+        <button class="btn btn-whatsapp btn-ancho" type="submit">Enviar pedido por WhatsApp</button>
+        <p class="aviso">Te respondemos con el total según la lista de precios vigente.</p>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ============ VENTANA: PEDIR LISTA DE PRECIOS ============ -->
+  <dialog class="modal" id="modal-lista">
+    <form method="dialog" class="modal-in" id="form-lista">
+      <button class="cerrar" value="cancelar" type="submit" aria-label="Cerrar" formnovalidate>×</button>
+      <span class="modal-ico">📋</span>
+      <h2>Pedí la lista de precios</h2>
+      <p>Te la mandamos por WhatsApp, actualizada a este mes.</p>
+      <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Ej: Martín"></label>
+      <label>¿Para quién es?<select name="tipo" id="lista-tipo" required></select></label>
+      <label><span>Barrio o localidad <span class="opc">(opcional)</span></span><input name="barrio" placeholder="Ej: General Paz"></label>
+      <button class="btn btn-whatsapp btn-ancho" value="enviar" type="submit">Pedir por WhatsApp</button>
+    </form>
+  </dialog>
+
+  <!-- ============ VENTANA: DETALLE DE PRODUCTO ============ -->
+  <dialog class="modal modal-prod" id="modal-prod">
+    <div class="modal-in">
+      <button class="cerrar" type="button" id="cerrar-prod" aria-label="Cerrar">×</button>
+      <img id="prod-img" src="" alt="" width="640" height="640">
+      <div class="prod-info">
+        <span class="car-cat" id="prod-cat"></span>
+        <h2 id="prod-nombre"></h2>
+        <p id="prod-desc"></p>
+        <p class="unidad" id="prod-unidad"></p>
+        <div class="prod-acciones">
+          <button class="btn btn-azul" type="button" id="prod-agregar">Agregar al pedido</button>
+          <button class="btn btn-borde js-lista" type="button">Ver precio</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- El orden importa: primero los datos, después la app -->
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/mapa-datos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>
