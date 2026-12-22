@@ -689,7 +689,7 @@
       `📦 Venta estimada por semana: ${f.get("volumen")}`,
       notas ? `📝 ${notas}` : null,
       ``,
-      `¿Me pasan la lista de precios ${lista} y cómo es la muestra del primer pedido?`,
+      `¿Me pasan la lista de precios ${lista} y cómo coordinamos la muestra sin cargo?`,
     ].filter((l) => l !== null).join("\n");
     guardar("fc-cliente", Object.assign(leer("fc-cliente", {}) || {}, { nombre: String(f.get("nombre")).trim(), tipo: t.id }));
     abrirWA(linkWA(msg));

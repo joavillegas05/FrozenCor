@@ -31,7 +31,7 @@ const NEGOCIO = {
   // cómo empezaste, por qué estos productos, qué te importa.
   historia: "FrozenCor es un emprendimiento de Córdoba Capital. Llevamos pizzas, empanadas, tartas y rebozados congelados a casas y a negocios de toda la ciudad, con entrega todas las semanas y trato directo: cuando escribís, te responde Joaquín.",
 
-  // Qué le regalás a un comercio en su primer pedido (sección "Para comercios").
+  // Qué muestra le ofrecés a un comercio antes de su primer pedido (sección "Para comercios").
   // Ej: "un pack de 6 empanadas sin cargo". Dejalo genérico si preferís.
   muestraComercios: "una muestra sin cargo",
 };
