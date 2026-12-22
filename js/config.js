@@ -17,8 +17,9 @@ const NEGOCIO = {
   whatsappVisible: "351 208 3319",
   responsable: "Joaquín Villegas",
 
-  // SUPUESTO: no tenemos tu usuario real de Instagram. Cambialo acá.
-  instagram: "frozencor.cba",
+  // Usuario de Instagram, sin @. Vacío ("") = la web muestra
+  // "Estamos renovando nuestra imagen" y no enlaza a ningún perfil.
+  instagram: "",
 
   // Días: 0 = domingo, 1 = lunes, ... 5 = viernes, 6 = sábado
   // Se toman pedidos todos los días. Lo pedido hasta el día de cierre

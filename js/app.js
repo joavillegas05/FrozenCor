@@ -629,14 +629,21 @@
   alScroll();
 
   $$(".js-wa").forEach((a) => { a.href = linkWA(`¡Hola ${NEGOCIO.nombre}! Quería hacer una consulta.`); });
-  $$(".js-ig").forEach((a) => { a.href = linkIG(); });
-  $("#ig-titulo").textContent = "@" + NEGOCIO.instagram;
+  const hayIG = Boolean(NEGOCIO.instagram);
+  $$(".js-ig").forEach((a) => { a.href = hayIG ? linkIG() : "#"; a.style.display = hayIG ? "" : "none"; });
+  if (hayIG) {
+    $("#ig-ante").textContent = "Seguinos";
+    $("#ig-titulo").textContent = "@" + NEGOCIO.instagram;
+    $("#ig-texto").textContent = "Promos, sabores nuevos y la fecha de cada entrega.";
+  }
   $("#pie-tel").textContent = NEGOCIO.whatsappVisible;
   $("#pie-responsable").textContent = NEGOCIO.responsable;
   $("#anio").textContent = new Date().getFullYear();
   $("#ig-grid").innerHTML = ["pz-pepperoni", "em-humita", "ta-calabaza", "rb-croquetas", "pz-merme", "rb-bastoncitos"]
     .map((id) => prodPorId[id]).filter(Boolean)
-    .map((p) => `<a href="${linkIG()}" target="_blank" rel="noopener" aria-label="Instagram"><img src="${foto(p)}" alt="${p.nombre}" loading="lazy"></a>`).join("");
+    .map((p) => hayIG
+      ? `<a href="${linkIG()}" target="_blank" rel="noopener" aria-label="Instagram"><img src="${foto(p)}" alt="${p.nombre}" loading="lazy"></a>`
+      : `<a><img src="${foto(p)}" alt="${p.nombre}" loading="lazy"></a>`).join("");
 
   /* ===================================================================
      10. PARA COMERCIOS, QUIÉNES SOMOS Y OPINIONES
